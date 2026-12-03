@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | EV-REQ-001 |
-| Version | 0.5 (draft) |
+| Version | 0.6 (draft) |
 | Date | 2026-12-02 |
 | Status | Draft for review |
 | Writing standard | ASD-STE100, approximately 80%. Deviations: product names, technical names, requirement keywords. |
@@ -16,6 +16,7 @@
 | 0.3 | Separation into three projects. This document contains the evaluation requirements only. Old IDs FR-EVAL-01 to FR-EVAL-06 are now EV-FR-xx (see the "Was" column). |
 | 0.4 | Decision EV-D-02 closed: we keep a held-out set (EV-FR-50 to EV-FR-55). |
 | 0.5 | Scoring of the duplication register (Section 4.7), demo scenario checks (Section 4.8), a simple heuristic baseline (EV-FR-32), concrete questions EV-CQ-16 to EV-CQ-21. |
+| 0.6 | Scoring of the diagnosis (Section 4.9): cause hypotheses, justified needs, evidence, recommendations. Scores for each diagnostic pack. EV-CQ-22, EV-CQ-23. |
 
 ---
 
@@ -80,6 +81,8 @@ The harness is one of three separate projects:
 | Correct duplication register | `autosure` | Part of the ground truth: one line for each duplication, with type, justification and correct action |
 | Metazense duplication register | `metazense` | CSV (FR-DUP-11) |
 | Metazense data product contract | `metazense` | ODCS YAML (FR-DPC-01) |
+| Planted causes register | `autosure` | AutoSure requirements, Section 4.14, and the ground truth files |
+| Metazense diagnosis | `metazense` | Symptoms, mechanisms, cause hypotheses and recommendations in the export (FR-EXP-03) |
 
 ---
 
@@ -136,6 +139,8 @@ The concrete questions for AutoSure Phase 1:
 | EV-CQ-19 | CQ-19 | Who owns each copy of the Repair Partner Performance data, which teams use it, and what is its probable purpose? |
 | EV-CQ-20 | CQ-20 | What are the sources, transformations, copies and consumers of Repair Partner Performance? |
 | EV-CQ-21 | CQ-21 | Which step of Motor Claim Handling has the longest waiting time, and which technical elements realize it? |
+| EV-CQ-22 | CQ-22 | Which operating-model causes explain the findings of DP-01 and DP-02, and with which evidence? |
+| EV-CQ-23 | CQ-23 | Which recommendations for Repair Partner Performance and Motor Claim Handling are process, ownership or governance fixes? |
 
 ### 4.4 Baselines
 
@@ -186,6 +191,18 @@ The concrete questions for AutoSure Phase 1:
 | EV-FR-71 | The result of each demo check MUST be "pass" or "fail", with the missing or wrong items. |
 | EV-FR-72 | Phase 1 acceptance MUST use the demo checks of DS-A and DS-B. |
 
+### 4.9 Diagnosis scoring
+
+| ID | Requirement |
+|---|---|
+| EV-FR-80 | For each planted symptom, the harness MUST check if the primary cause category of the planted cause is in the top 3 cause hypotheses of Metazense (top-3 recall). |
+| EV-FR-81 | The harness MUST calculate the precision of the cause hypotheses: the share of proposed causes that match a planted cause category. |
+| EV-FR-82 | The harness MUST check the justified needs: for PC-02 and PC-07, Metazense MUST NOT propose a problem cause. Each false problem cause is an error. |
+| EV-FR-83 | The harness MUST check that each cause hypothesis refers to at least one item of the planted evidence (for example the correct ticket or document). |
+| EV-FR-84 | The harness SHOULD check that the fix type of each recommendation agrees with the correct recommendation. |
+| EV-FR-85 | The harness MUST give all scores for each diagnostic pack (DP-01, DP-02) separately. |
+| EV-FR-86 | The harness MUST check that the diagnosis names teams and roles, not persons (Metazense NFR-12). |
+
 ---
 
 ## 5. Non-functional requirements
@@ -225,3 +242,4 @@ The concrete questions for AutoSure Phase 1:
 6. The scores of each run are stored and can be compared.
 7. The duplication register scores (EV-FR-60 to EV-FR-66) are available, with the comparison to the heuristic baseline (EV-FR-32).
 8. The demo checks of DS-A and DS-B pass.
+9. The diagnosis scores (EV-FR-80 to EV-FR-86) are available for DP-01 and DP-02.
